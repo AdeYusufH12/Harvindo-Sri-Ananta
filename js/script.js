@@ -454,3 +454,36 @@ if (document.getElementById('lightbox')) {
     if (e.key === 'ArrowLeft') show(current - 1);
   });
 })();
+
+// ===== NOTIFIKASI PUSH (OneSignal) - hanya di halaman artikel =====
+(function () {
+  var path = window.location.pathname;
+  var isArtikel = path === '/artikel.html' || path.indexOf('/artikel/') === 0;
+  if (!isArtikel) return;
+
+  var s = document.createElement('script');
+  s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+  s.defer = true;
+  document.head.appendChild(s);
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: 'f20c0ef9-5d56-4ff0-bfb9-bf4a4aa95fd9',
+      promptOptions: {
+        slidedown: {
+          prompts: [{
+            type: 'push',
+            autoPrompt: true,
+            text: {
+              actionMessage: 'Ikuti Harvindo Sri Ananta untuk info artikel dan promo terbaru.',
+              acceptButton: 'Ikuti',
+              cancelButton: 'Nanti Saja'
+            },
+            delay: { pageViews: 1, timeDelay: 15 }
+          }]
+        }
+      }
+    });
+  });
+})();
