@@ -487,3 +487,56 @@ if (document.getElementById('lightbox')) {
     });
   });
 })();
+
+// ===== GALERI: putar video di jendela sendiri =====
+(function () {
+  var grid = document.getElementById('gl-grid');
+  var modal = document.getElementById('gl-video-modal');
+  if (!grid || !modal) return;
+  var box = document.getElementById('gl-vm-box');
+  var cap = document.getElementById('gl-vm-caption');
+  var closeBtn = document.getElementById('gl-vm-close');
+
+  function closeModal() {
+    modal.hidden = true;
+    box.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  function openModal(item) {
+    var mp4 = item.getAttribute('data-video');
+    var yt = item.getAttribute('data-youtube');
+    var el;
+    if (yt) {
+      el = document.createElement('iframe');
+      el.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0';
+      el.allow = 'autoplay; encrypted-media; picture-in-picture';
+      el.allowFullscreen = true;
+      el.title = item.getAttribute('data-caption') || 'Video';
+    } else if (mp4) {
+      el = document.createElement('video');
+      el.src = mp4;
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
+      el.preload = 'metadata';
+    } else { return; }
+    box.innerHTML = '';
+    box.appendChild(el);
+    cap.textContent = item.getAttribute('data-caption') || '';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  grid.addEventListener('click', function (e) {
+    var item = e.target.closest('.gl-video');
+    if (!item) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openModal(item);
+  }, true);
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+})();

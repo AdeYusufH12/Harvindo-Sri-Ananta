@@ -46,3 +46,26 @@ body { font-family: 'Poppins', sans-serif;
 .gl-lb-prev { left: 0.5rem; top: 50%; font-size: 3rem; }
 .gl-lb-next { right: 0.5rem; top: 50%; font-size: 3rem; }
 @media (min-width: 768px) { .gl-lb-prev { left: 2rem; } .gl-lb-next { right: 2rem; } }
+
+/* Galeri Video */
+.gl-item.gl-video { position: relative; cursor: pointer; }
+.gl-play {
+  position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(0,0,0,.55); color: #fff; font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  padding-left: 4px; pointer-events: none;
+}
+.gl-vm {
+  position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
+}
+.gl-vm[hidden] { display: none; }
+.gl-vm-box { width: min(92vw, 900px); }
+.gl-vm-box video { width: 100%; max-height: 80vh; border-radius: 8px; background: #000; }
+.gl-vm-box iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; }
+.gl-vm-caption { color: #fff; margin-top: 12px; text-align: center; font-size: 14px; }
+.gl-vm-close {
+  position: absolute; top: 16px; right: 16px; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 20px; cursor: pointer;
+}
